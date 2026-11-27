@@ -1,0 +1,16 @@
+{
+  "name": "libradesk-fullstack",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Full-stack Library Management System (FastAPI + React)",
+  "scripts": {
+    "postinstall": "npm --prefix frontend install",
+    "setup:backend": "cd backend && python -m venv venv && venv\\Scripts\\python -m pip install -r requirements.txt",
+    "backend": "cd backend && venv\\Scripts\\python -m uvicorn app.main:app --reload",
+    "frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -n API,UI -c blue,green \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
